@@ -48,6 +48,26 @@ if [ "$LOCAL" != "$REMOTE" ]; then
     fi
 fi
 
+# Pause switch (Tim, 6 Dec 2026): a file named PAUSED at the top of the repo stops the bot
+# and the daily Tokyo Girl timer (so no clips, renders, posts or Claude API calls) and holds
+# every deploy. Delete PAUSED and push to resume: the bot and timer start again on the next run.
+PAUSED_MARK="$APP/.paused"
+if [ -f "$REPO/PAUSED" ]; then
+    if [ ! -f "$PAUSED_MARK" ] || systemctl is-active --quiet "$SERVICE" \
+       || systemctl is-active --quiet spikebot-tokyo-girl.timer; then
+        systemctl stop spikebot-tokyo-girl.timer spikebot-tokyo-girl.service "$SERVICE" || true
+        touch "$PAUSED_MARK"
+        log "PAUSED: stopped $SERVICE and spikebot-tokyo-girl.timer (delete PAUSED in the repo to resume)"
+    fi
+    exit 0
+fi
+if [ -f "$PAUSED_MARK" ]; then
+    rm -f "$PAUSED_MARK"
+    systemctl start spikebot-tokyo-girl.timer || log "WARNING: could not start spikebot-tokyo-girl.timer"
+    FORCE=1
+    log "RESUMED: PAUSED removed, redeploying and starting $SERVICE"
+fi
+
 HEAD="$(git_ rev-parse HEAD)"
 DEPLOYED="$(cat "$STAMP" 2>/dev/null || true)"
 # Compare against what is actually live (not just what was pulled), so a deploy

@@ -400,5 +400,11 @@
   "date": "2026-11-26",
   "title": "Instagram: 5 hashtags max",
   "text": "Reels captions now carry at most 5 hashtags (Instagram's limit). Campaign tags are always kept; #Reels and #GamingReels are gone."
+ },
+ {
+  "id": "2026-12-06-pause-switch",
+  "date": "2026-12-06",
+  "title": "Pause switch",
+  "text": "A PAUSED file in the repo now stops the bot and the daily Tokyo Girl edits. Deleting it starts everything again."
  }
 ]

@@ -66,6 +66,11 @@ systemctl start spikebot-update               # check for updates now
 sudo bash ~/spikebot/deploy/auto_update.sh --force   # redeploy even with no new commits
 ```
 
+**Pause switch.** A file named `PAUSED` at the top of the repo, pushed to `main`, makes the
+updater stop `spikebot.service` and `spikebot-tokyo-girl.timer` within a minute and hold every
+deploy (no chat watching, clips, renders, posts or Claude API calls). Delete `PAUSED` and push
+to resume: the next run redeploys and starts both again.
+
 ## Twitch keys (.env)
 
 `TWITCH_CLIENT_ID` and `TWITCH_CLIENT_SECRET` are read from `/opt/spikebot/.env`
